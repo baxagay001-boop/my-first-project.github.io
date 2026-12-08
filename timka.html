@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ShopTime — Интернет дүкен</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f6f4fc;
+    color: #17152b;
+}
+
+:root {
+    --purple: #642bd5;
+    --dark: #25145f;
+    --light: #f1eaff;
+}
+
+header {
+    background: white;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    box-shadow: 0 3px 15px #0001;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--purple);
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #222;
+    font-weight: bold;
+}
+
+input, select {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 15px;
+}
+
+button {
+    background: var(--purple);
+    color: white;
+    border: none;
+    padding: 12px 17px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #4820a8;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* БАННЕР */
+
+.banner {
+    background: linear-gradient(120deg, #3723a4, #8b4df0, #c1a0ff);
+    color: white;
+    border-radius: 25px;
+    padding: 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px auto;
+}
+
+.banner h1 {
+    font-size: 42px;
+}
+
+.banner p {
+    font-size: 19px;
+}
+
+.banner-img {
+    font-size: 110px;
+}
+
+/* ІЗДЕУ */
+
+.search {
+    display: flex;
+    gap: 8px;
+}
+
+.search input {
+    width: 250px;
+}
+
+/* КАТЕГОРИЯ */
+
+.categories {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.categories button {
+    background: white;
+    color: var(--purple);
+    border: 1px solid #ddd;
+}
+
+.categories button.active {
+    background: var(--purple);
+    color: white;
+}
+
+/* ТАУАРЛАР */
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 18px;
+    padding: 12px;
+    box-shadow: 0 5px 15px #0001;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.card h3 {
+    font-size: 18px;
+}
+
+.price {
+    color: var(--purple);
+    font-size: 23px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.stars {
+    color: orange;
+}
+
+.card-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.card-buttons button {
+    flex: 1;
+}
+
+/* СЕБЕТ */
+
+.cart {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    margin-top: 40px;
+    box-shadow: 0 5px 15px #0001;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.cart-item img {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.cart-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.quantity {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.total {
+    text-align: right;
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--purple);
+    margin: 25px 0;
+}
+
+/* ТАПСЫРЫС */
+
+.checkout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+}
+
+.checkout button {
+    grid-column: 1 / -1;
+}
+
+/* ТАУАР ТЕРЕЗЕСІ */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0009;
+    z-index: 20;
+    overflow: auto;
+    padding: 20px;
+}
+
+.modal-content {
+    background: white;
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 20px;
+}
+
+.detail {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.detail img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.close {
+    float: right;
+    background: #eee;
+    color: black;
+    font-size: 25px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #243d85;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    margin-top: 40px;
+}
+
+/* ТЕЛЕФОН */
+
+@media(max-width: 600px) {
+
+    .banner {
+        padding: 20px;
+    }
+
+    .banner h1 {
+        font-size: 28px;
+    }
+
+    .banner-img {
+        font-size: 60px;
+    }
+
+    nav {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .detail {
+        grid-template-columns: 1fr;
+    }
+
+    .search input {
+        width: 180px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">🛍 ShopTime</div>
+
+    <nav>
+        <a href="#home">Басты бет</a>
+        <a href="#catalog">Каталог</a>
+        <a href="#cart">Себет</a>
+    </nav>
+
+    <div class="search">
+        <input id="search" placeholder="Тауар іздеу..." oninput="renderProducts()">
+        <button onclick="renderProducts()">🔍</button>
+    </div>
+
+    <button onclick="goCart()">🛒 <span id="count">0</span></button>
+
+</header>
+
+
+<!-- БАННЕР -->
+
+<section class="banner container" id="home">
+
+    <div>
+        <h1>Үлкен жеңілдіктер!</h1>
+
+        <p>
+            Таңдаулы тауарларға дейін<br>
+            -50% жеңілдік!
+        </p>
+
+        <button onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">
+            Қазір сатып алу →
+        </button>
+    </div>
+
+    <div class="banner-img">
+        🛍️ 🎧
+    </div>
+
+</section>
+
+
+<main class="container">
+
+<!-- КАТЕГОРИЯЛАР -->
+
+<h2>📂 Санаттар</h2>
+
+<div class="categories">
+
+    <button class="active" onclick="setCategory('Барлығы',this)">
+        Барлығы
+    </button>
+
+    <button onclick="setCategory('Киім',this)">
+        👕 Киім
+    </button>
+
+    <button onclick="setCategory('Электроника',this)">
+        💻 Электроника
+    </button>
+
+    <button onclick="setCategory('Аяқ киім',this)">
+        👟 Аяқ киім
+    </button>
+
+    <button onclick="setCategory('Аксессуар',this)">
+        👜 Аксессуар
+    </button>
+
+</div>
+
+
+<!-- КАТАЛОГ -->
+
+<h2 id="catalog">🔥 Танымал тауарлар</h2>
+
+<div class="products" id="products"></div>
+
+
+<!-- СЕБЕТ -->
+
+<section class="cart" id="cart">
+
+    <h2>🛒 Себеттегі тауарлар</h2>
+
+    <div id="cartitems">
+        Себет әзірге бос.
+    </div>
+
+    <div class="total">
+        Жалпы сома:
+        <span id="total">0 ₸</span>
+    </div>
+
+
+    <h2>📦 Тапсырысты рәсімдеу</h2>
+
+    <form class="checkout" id="orderForm">
+
+        <input id="customer" placeholder="Аты-жөніңіз" required>
+
+        <input id="phone" type="tel" placeholder="Телефон нөмірі" required>
+
+        <input id="address" placeholder="Жеткізу мекенжайы" required>
+
+        <select id="delivery">
+            <option>Курьермен жеткізу</option>
+            <option>Бөлімшеден алып кету</option>
+        </select>
+
+        <button type="submit">
+            ✅ Тапсырыс беру
+        </button>
+
+    </form>
+
+    <p>
+        🔐 Тапсырыстар Firebase базасына сақталады.
+    </p>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>🛍 ShopTime</h2>
+
+    Сапалы тауарлар — ыңғайлы сатып алу!
+
+    <p>Байланыс: info@shoptime.kz</p>
+
+</footer>
+
+
+<!-- ТАУАРДЫҢ ЖЕКЕ БЕТІ -->
+
+<div class="modal" id="modal">
+
+    <div class="modal-content">
+
+        <button class="close" onclick="closeModal()">×</button>
+
+        <div class="detail">
+
+            <img id="detailImage" src="" alt="Тауар">
+
+            <div>
+
+                <h2 id="detailName"></h2>
+
+                <div class="stars">
+                    ⭐⭐⭐⭐⭐ 4.8
+                </div>
+
+                <div class="price" id="detailPrice"></div>
+
+                <p id="detailDesc"></p>
+
+                <p>📦 Қоймада бар</p>
+
+                <h3>Саны:</h3>
+
+                <div class="quantity">
+
+                    <button onclick="changeQty(-1)">−</button>
+
+                    <b id="qty">1</b>
+
+                    <button onclick="changeQty(1)">+</button>
+
+                </div>
+
+                <button onclick="addToCart()">
+                    🛒 Себетке қосу
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- JAVASCRIPT ЖӘНЕ FIREBASE -->
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+import {
+    getFirestore,
+    collection,
+    addDoc,
+    serverTimestamp
+}
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+
+/* FIREBASE БАЗАСЫ */
+
+/*
+Firebase Console-дан firebaseConfig кодын алып,
+төмендегі мәндерді өзіңдікімен ауыстыр.
+*/
+
+const firebaseConfig = {
+
+    apiKey: "YOUR_API_KEY",
+
+    authDomain: "YOUR_PROJECT.firebaseapp.com",
+
+    projectId: "YOUR_PROJECT_ID",
+
+    storageBucket: "YOUR_PROJECT.appspot.com",
+
+    messagingSenderId: "YOUR_SENDER_ID",
+
+    appId: "YOUR_APP_ID"
+
+};
+
+let db = null;
+
+try {
+
+    if (
+        firebaseConfig.apiKey !== "YOUR_API_KEY" &&
+        firebaseConfig.projectId !== "YOUR_PROJECT_ID"
+    ) {
+
+        const app = initializeApp(firebaseConfig);
+
+        db = getFirestore(app);
+
+    }
+
+} catch(error) {
+
+    console.error("Firebase қатесі:", error);
+
+}
+
+
+/* ТАУАРЛАР */
+
+const items = [
+
+{
+id:1,
+name:"Худи",
+cat:"Киім",
+price:12990,
+img:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=85",
+desc:"Жұмсақ, сәнді худи."
+},
+
+{
+id:2,
+name:"Ноутбук",
+cat:"Электроника",
+price:289990,
+img:"https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=85",
+desc:"Оқу мен жұмысқа арналған ноутбук."
+},
+
+{
+id:3,
+name:"Сымсыз құлаққап",
+cat:"Электроника",
+price:24990,
+img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=85",
+desc:"Сапалы дыбыс және жайлы дизайн."
+},
+
+{
+id:4,
+name:"Смарт-сағат",
+cat:"Электроника",
+price:39990,
+img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=85",
+desc:"Заманауи ақылды сағат."
+},
+
+{
+id:5,
+name:"Кроссовка",
+cat:"Аяқ киім",
+price:18990,
+img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=85",
+desc:"Жеңіл әрі ыңғайлы аяқ киім."
+},
+
+{
+id:6,
+name:"Рюкзак",
+cat:"Аксессуар",
+price:14990,
+img:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=85",
+desc:"Кең әрі ыңғайлы рюкзак."
+},
+
+{
+id:7,
+name:"Көзілдірік",
+cat:"Аксессуар",
+price:6990,
+img:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=800&q=85",
+desc:"Күннен қорғайтын сәнді көзілдірік."
+},
+
+{
+id:8,
+name:"Әйелдер сөмкесі",
+cat:"Аксессуар",
+price:19990,
+img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=85",
+desc:"Әдемі әрі сәнді сөмке."
+},
+
+{
+id:9,
+name:"Бейсболка",
+cat:"Киім",
+price:4990,
+img:"https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=800&q=85",
+desc:"Күнделікті стильге арналған."
+},
+
+{
+id:10,
+name:"Колонка",
+cat:"Электроника",
+price:19990,
+img:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=800&q=85",
+desc:"Музыка тыңдауға арналған колонка."
+}
+
+];
+
+
+/* СЕБЕТ */
+
+let cart = JSON.parse(localStorage.getItem("shoptime_cart") || "{}");
+
+let activeCat = "Барлығы";
+
+let chosen = null;
+
+let qty = 1;
+
+
+/* БАҒАНЫ ФОРМАТТАУ */
+
+const money = n => n.toLocaleString("ru-RU") + " ₸";
+
+
+/* КАТЕГОРИЯ */
+
+window.setCategory = function(cat, btn) {
+
+    activeCat = cat;
+
+    document.querySelectorAll(".categories button")
+    .forEach(b => b.classList.remove("active"));
+
+    btn.classList.add("active");
+
+    renderProducts();
+
+};
+
+
+/* ТАУАРЛАРДЫ ШЫҒАРУ */
+
+window.renderProducts = function() {
+
+    const search = document.getElementById("search").value.toLowerCase();
+
+    const list = items.filter(p =>
+
+        (activeCat === "Барлығы" || p.cat === activeCat) &&
+        p.name.toLowerCase().includes(search)
+
+    );
+
+    document.getElementById("products").innerHTML = list.map(p => `
+
+        <div class="card">
+
+            <img
+                src="${p.img}"
+                alt="${p.name}"
+                onclick="openProduct(${p.id})"
+                onerror="this.src='https://placehold.co/600x500/eee9ff/612bd2?text=ShopTime'"
+            >
+
+            <h3>${p.name}</h3>
+
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+
+            <div class="price">${money(p.price)}</div>
+
+            <div class="card-buttons">
+
+                <button onclick="openProduct(${p.id})">
+                    Толығырақ
+                </button>
+
+                <button onclick="quickAdd(${p.id})">
+                    🛒 Қосу
+                </button>
+
+            </div>
+
+        </div>
+
+    `).join("");
+
+};
+
+
+/* ТАУАРДЫ АШУ */
+
+window.openProduct = function(id) {
+
+    chosen = items.find(p => p.id === id);
+
+    qty = 1;
+
+    document.getElementById("detailImage").src = chosen.img;
+
+    document.getElementById("detailName").textContent = chosen.name;
+
+    document.getElementById("detailPrice").textContent = money(chosen.price);
+
+    document.getElementById("detailDesc").textContent = chosen.desc;
+
+    document.getElementById("qty").textContent = qty;
+
+    document.getElementById("modal").style.display = "block";
+
+};
+
+
+/* ЖАБУ */
+
+window.closeModal = function() {
+
+    document.getElementById("modal").style.display = "none";
+
+};
+
+
+/* САНЫН ӨЗГЕРТУ */
+
+window.changeQty = function(n) {
+
+    qty = Math.max(1, Math.min(99, qty + n));
+
+    document.getElementById("qty").textContent = qty;
+
+};
+
+
+/* СЕБЕТКЕ ҚОСУ */
+
+window.addToCart = function() {
+
+    if (!chosen) return;
+
+    cart[chosen.id] = (cart[chosen.id] || 0) + qty;
+
+    saveCart();
+
+    updateCart();
+
+    closeModal();
+
+    alert("Тауар себетке қосылды!");
+
+};
+
+
+/* ЖЫЛДАМ ҚОСУ */
+
+window.quickAdd = function(id) {
+
+    chosen = items.find(p => p.id === id);
+
+    qty = 1;
+
+    addToCart();
+
+};
+
+
+/* СЕБЕТТІ САҚТАУ */
+
+function saveCart() {
+
+    localStorage.setItem(
+        "shoptime_cart",
+        JSON.stringify(cart)
+    );
+
+}
+
+
+/* СЕБЕТТІ ЖАҢАРТУ */
+
+function updateCart() {
+
+    const ids = Object.keys(cart);
+
+    let total = 0;
+
+    let count = 0;
+
+    let html = "";
+
+    ids.forEach(id => {
+
+        const p = items.find(x => x.id == id);
+
+        if (!p) return;
+
+        const sum = p.price * cart[id];
+
+        total += sum;
+
+        count += cart[id];
+
+        html += `
+
+        <div class="cart-item">
+
+            <div class="cart-left">
+
+                <img src="${p.img}" alt="${p.name}">
+
+                <div>
+
+                    <b>${p.name}</b>
+
+                    <br>
+
+                    ${money(p.price)}
+
+                </div>
+
+            </div>
+
+            <div class="quantity">
+
+                <button onclick="cartChange(${id},-1)">−</button>
+
+                ${cart[id]}
+
+                <button onclick="cartChange(${id},1)">+</button>
+
+                <button onclick="cartRemove(${id})">🗑</button>
+
+            </div>
+
+            <b>${money(sum)}</b>
+
+        </div>
+
+        `;
+
+    });
+
+    document.getElementById("count").textContent = count;
+
+    document.getElementById("cartitems").innerHTML =
+        html || "Себет әзірге бос.";
+
+    document.getElementById("total").textContent = money(total);
+
+}
+
+
+/* САНЫН ӨЗГЕРТУ */
+
+window.cartChange = function(id, n) {
+
+    cart[id] += n;
+
+    if (cart[id] <= 0) {
+
+        delete cart[id];
+
+    }
+
+    saveCart();
+
+    updateCart();
+
+};
+
+
+/* ӨШІРУ */
+
+window.cartRemove = function(id) {
+
+    delete cart[id];
+
+    saveCart();
+
+    updateCart();
+
+};
+
+
+/* СЕБЕТКЕ ӨТУ */
+
+window.goCart = function() {
+
+    document.getElementById("cart").scrollIntoView({
+        behavior: "smooth"
+    });
+
+};
+
+
+/* ТАПСЫРЫСТЫ БАЗАҒА САҚТАУ */
+
+document.getElementById("orderForm")
+.addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    const ids = Object.keys(cart);
+
+    if (ids.length === 0) {
+
+        alert("Алдымен себетке тауар қос!");
+
+        return;
+
+    }
+
+    if (!db) {
+
+        alert("Firebase қосылмаған! firebaseConfig кодын енгіз.");
+
+        return;
+
+    }
+
+    const order = {
+
+        name: document.getElementById("customer").value,
+
+        phone: document.getElementById("phone").value,
+
+        address: document.getElementById("address").value,
+
+        delivery: document.getElementById("delivery").value,
+
+        products: ids.map(id => {
+
+            const p = items.find(x => x.id == id);
+
+            return {
+
+                name: p.name,
+
+                price: p.price,
+
+                quantity: cart[id]
+
+            };
+
+        }),
+
+        total: ids.reduce((sum, id) => {
+
+            const p = items.find(x => x.id == id);
+
+            return sum + p.price * cart[id];
+
+        }, 0),
+
+        status: "Жаңа тапсырыс",
+
+        createdAt: serverTimestamp()
+
+    };
+
+    try {
+
+        await addDoc(collection(db, "orders"), order);
+
+        alert("Тапсырыс базаға сәтті сақталды!");
+
+        cart = {};
+
+        saveCart();
+
+        updateCart();
+
+        this.reset();
+
+    }
+
+    catch(error) {
+
+        console.error(error);
+
+        alert("Қате! Firebase Rules тексер.");
+
+    }
+
+});
+
+
+/* БАСТАПҚЫ ЖҮКТЕУ */
+
+renderProducts();
+
+updateCart();
+
+</script>
+
+</body>
+</html>
